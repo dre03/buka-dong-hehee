@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Restia Rahayu ❤️</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- // --pink-utama: #ff4d6d; -->
+
+    <style>
+        :root {
+            --pink-utama: #ff4d6d;
+            --pink-muda: #ff758f;
+            --pink-soft: #ffb3c1;
+            --kuning-cerah: #fff3b0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Mencegah scroll ke bawah */
+            font-family: 'Poppins', sans-serif;
+          /*  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); */
+            background: linear-gradient(135deg, #82061b 0%, #ff7eb3 100%);
+            color: #fff;
+        }
+
+        /* Background Hati Berterbangan */
+        .bg-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -10px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: fly Up 5s linear infinite;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Utama */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-custom {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .font-romantis {
+            font-family: 'Pacifico', cursive;
+            color: var(--kuning-cerah);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Foto Frame */
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin: 15px auto;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Navigasi & Tombol Interaktif */
+        .btn-custom {
+            background: linear-gradient(45deg, var(--pink-utama), var(--pink-muda));
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(45deg, var(--pink-muda), var(--pink-utama));
+            color: white;
+        }
+
+        .btn-nav-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-mini {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .btn-mini.active {
+            background: var(--kuning-cerah);
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* Konten Slide */
+        .content-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .content-slide.active-slide {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scrollable-text {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+            font-size: 0.8rem;
+            line-height: 1.1;
+        }
+
+        /* Custom Scrollbar kecil untuk teks ucapan */
+        .scrollable-text::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scrollable-text::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        /* Tombol Musik */
+        .music-control {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar (Ganti URL dengan lagu romantis pilihanmu, atau pakai yang ada) -->
+    <!-- Catatan: Browser modern mewajibkan interaksi user (klik) baru musik bisa berputar -->
+    <audio id="bgMusic" loop>
+        <source src="hbd.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" onclick="toggleMusic()"><i id="musicIcon" class="fas fa-music"></i></button>
+
+    <div class="bg-hearts" id="heartsContainer"></div>
+
+    <div class="main-container">
+        
+        <!-- ================= SCREEN 1: PEMBUKAAN ================= -->
+        <div class="card-custom" id="screenSurprise">
+            <div class="my-auto">
+                <h1 class="font-romantis mb-3">Halo Sayang... ❤️</h1>
+                <p>Ada kejutan kecil nih buat kamu hari ini. Coba klik tombol di bawah ini dong!</p>
+                <div class="photo-frame my-4">
+                    <!-- Ganti gambar di bawah ini dengan foto Restia Rahayu -->
+                    <img src="galeri/5.jpg" alt="Restia Rahayu">
+                </div>
+            </div>
+            <button class="btn-custom w-100" onclick="startSurprise()">Buka Kado Spesial ✨</button>
+        </div>
+
+        <!-- ================= SCREEN 2: UTAMA (DASHBOARD ROMANTIS) ================= -->
+        <div class="card-custom d-none" id="screenMain">
+            
+            <!-- SLIDE 1: HALAMAN DEPAN HARI H -->
+            <div class="content-slide active-slide" id="slide1">
+                <h2 class="font-romantis">Happy Birthday My Love! 🎉</h2>
+                <div class="photo-frame">
+                    <!-- Ganti gambar di bawah ini dengan foto berdua/foto tercantik Restia -->
+                    <img src="galeri/10.jpg" alt="Restia Cantik">
+                </div>
+                <h4 class="fw-bold mt-2">Restia Rahayu 🎂</h4>
+                <p class="text-light small mb-0"><i class="fas fa-calendar-alt"></i> 10 Juni</p>
+                <p class="small mt-1">Selamat memasuki usia ke-23 tahun, bidadariku tercinta!</p>
+            </div>
+
+            <!-- SLIDE 2: UCAPAN ROMANTIS -->
+            <div class="content-slide" id="slide2">
+                <h3 class="font-romantis mb-3">Untuk Semestaku... ✨</h3>
+                <div class="scrollable-text text-start text-center">
+                    <p>Selamat ulang tahun yang ke-23, <strong>Restia Rahayu</strong>. Di hari yang spesial ini (10 Juni), aku mau bilang kalau aku bersyukur banget punya kamu di hidupku. ❤️</p>
+                    <p>Kamu itu definisi bahagia buat aku. Tetap jadi Restia yang lucu, manis, dan selalu bikin aku jatuh cinta setiap harinya ya. Jangan pernah merasa sendiri, karena di sini ada aku yang selalu siap sayangin dan support kamu tanpa batas.</p>
+                    <p>Semoga di usia baru ini, segala impian kamu dikabulkan, diberikan kesehatan, dan kebahagiaan yang melimpah. <i>I love you more than words can say!</i> 🌹</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: GALERI FOTO MINI (Bikin Candu) -->
+            <div class="content-slide" id="slide3">
+                <h3 class="font-romantis mb-2">Senyum Favoritku 😍</h3>
+                <div class="row g-2 my-2 overflow-auto" style="max-height: 220px;">
+                    <!-- Kamu bisa tambah/ganti 4 foto di bawah ini -->
+                    <div class="col-6"><img src="galeri/9.jpg" class="img-fluid rounded-3" style="height: 90px; width: 100%; object-fit: cover;"></div>
+                    <div class="col-6"><img src="galeri/2.jpg" class="img-fluid rounded-3" style="height: 90px; width: 100%; object-fit: cover;"></div>
+                    <div class="col-6"><img src="galeri/3.jpg" class="img-fluid rounded-3" style="height: 90px; width: 100%; object-fit: cover;"></div>
+                    <div class="col-6"><img src="galeri/7.jpg" class="img-fluid rounded-3" style="height: 90px; width: 100%; object-fit: cover;"></div>
+                </div>
+                <p class="small text-white-50">Tiap liat foto kamu, jantung aku berdegup kencang tahu! Klik tombol di bawah ganti slide ya~</p>
+            </div>
+
+            <!-- SLIDE 4: HUBUNGI VIA WA -->
+            <div class="content-slide" id="slide4">
+                <h3 class="font-romantis mb-3">Peluk Online! 🤗</h3>
+                <p>Makasih ya udah buka website gabut aku ini sampai akhir, Maaf aku belum bisa kasih yang terbaik. Sekarang, kabarin aku ya 👇</p>
+                <div class="my-3">
+                    <i class="fas fa-heartbeat fa-3x text-danger animation-pulse"></i>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=6285772705877&text=Ketik%20pesan%20kamu%20di%20sini...%20%F0%9F%98%8A" 
+                   target="_blank" class="btn-custom w-100 bg-success border-0 text-white shadow">
+                   <i class="fab fa-whatsapp me-2"></i>Kirim Pesan ke WhatsApp
+                </a>
+            </div>
+
+            <!-- Navigasi Slide Bawah -->
+            <div class="btn-nav-box mt-3">
+                <button class="btn btn-mini active" id="btn1" onclick="switchSlide(1)">Utama</button>
+                <button class="btn btn-mini" id="btn2" onclick="switchSlide(2)">Ucapan</button>
+                <button class="btn btn-mini" id="btn3" onclick="switchSlide(3)">Galeri</button>
+                <button class="btn btn-mini" id="btn4" onclick="switchSlide(4)">Kado 🎁</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+
+        // Fungsi Memulai Kejutan (Saat Tombol Pertama diklik)
+        function startSurprise() {
+            document.getElementById('screenSurprise').classList.add('d-none');
+            document.getElementById('screenMain').classList.remove('d-none');
+            
+            // Putar Musik Otomatis Setelah Klik
+            audio.play().catch(function(error) {
+                console.log("Autoplay dicegah oleh browser, user harus menyalakan manual via tombol musik");
+            });
+            
+            // Mulai buat efek hati tiada henti
+            setInterval(createHeart, 300);
+        }
+
+        // Kontrol Musik Play/Pause
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = "fas fa-music";
+            } else {
+                audio.pause();
+                musicIcon.className = "fas fa-pause";
+            }
+        }
+
+        // Fungsi Perpindahan Konten Slide tanpa Scroll
+        function switchSlide(slideNumber) {
+            // Sembunyikan semua slide
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('slide' + i).classList.remove('active-slide');
+                document.getElementById('btn' + i).classList.remove('active');
+            }
+            // Tampilkan slide yang diklik
+            document.getElementById('slide' + slideNumber).classList.add('active-slide');
+            document.getElementById('btn' + slideNumber).classList.add('active');
+
+            // Setiap ganti slide, kasih kejutan letupan hati bonus!
+            for(let i=0; i<5; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Generator Hati Berterbangan (Membuat Suasana Rame Romantis)
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('i');
+            
+            // Randomize bentuk hati atau bintang
+            const icons = ['fa-heart', 'fa-star', 'fa-smile', 'fa-sparkles'];
+            const randomIcon = icons[Math.floor(Math.random() * 2)]; // fokus ke 2 icon pertama (heart/star)
+
+            heart.className = `fas ${randomIcon} heart-particle`;
+            
+            // Posisi acak horizontal
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Ukuran acak
+            const size = Math.random() * 15 + 10;
+            heart.style.fontSize = size + 'px';
+            // Kecepatan animasi acak
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            // Warna acak nuansa romantis
+            const colors = ['#fff', '#fff3b0', '#ffb3c1', '#ffccd5', '#ff4d6d'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            container.appendChild(heart);
+
+            // Hapus element setelah animasi selesai agar website tidak lambat/bug
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Efek interaktif: Jika layar di-klik di mana saja, akan memunculkan hati
+        document.addEventListener('click', function(e) {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('i');
+            heart.className = 'fas fa-heart heart-particle';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.bottom = 'auto';
+            heart.style.fontSize = '20px';
+            heart.style.color = '#ff4d6d';
+            heart.style.animation = 'flyUp 2s linear forwards';
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 2000);
+        });
+    </script>
+</body>
+</html>
